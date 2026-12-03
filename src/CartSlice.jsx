@@ -7,7 +7,7 @@ export const CartSlice = createSlice({
   },
   reducers: {
     addItem: (state, action) => {
-    
+      state.items.push({ ...action.payload, quantity: action.payload.quantity ?? 1 });
     },
     removeItem: (state, action) => {
     },
