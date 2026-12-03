@@ -10,10 +10,15 @@ export const CartSlice = createSlice({
       state.items.push({ ...action.payload, quantity: action.payload.quantity ?? 1 });
     },
     removeItem: (state, action) => {
+      state.items = state.items.filter((item) => item.name !== action.payload);
     },
     updateQuantity: (state, action) => {
+      const { name, amount } = action.payload;
+      const item = state.items.find((cartItem) => cartItem.name === name);
 
-    
+      if (item) {
+        item.quantity = amount;
+      }
     },
   },
 });
